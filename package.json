@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "start": "npx @tailwindcss/cli -i ./input.css -o ./output.css --watch",
+    "dev": "lcp --proxyUrl http://localhost:5000/api/products"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.4",
+    "tailwindcss": "^4.1.7"
+  },
+  "devDependencies": {
+    "local-cors-proxy": "^1.1.0"
+  }
+}

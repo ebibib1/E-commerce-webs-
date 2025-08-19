@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="output.css">
+</head>
+<style>
+        #page {
+        transition: all 0.5s ease;
+        }
+</style>
+<body class="m-0 p-0 font-poppins transition-all duration-500" id="page">
+    <!-- Background img -->
+    <div class="absolute inset-0">
+        <img src="assets/Assets/background regist.png" alt="background" class="w-full h-full object-cover">
+    </div>
+    <!-- Side Bar -->
+    <div class="fixed left-0 top-0 bg-white w-[340px] h-screen z-10 drop-shadow-lg">
+        <!-- Logo -->
+        <div class="ml-[3rem]">
+            <a href="homePage.html">
+                <img src="assets/Assets/logo shadow.png" alt="logo" class="relative h-[70px] w-[140px] top-6 hover:scale-110 transition-all">
+            </a>
+        </div>
+        <!-- Title -->
+        <div class="flex flex-col gap-6">
+            <h1 class="ml-[3rem] text-2xl mt-[2rem] opacity-60">
+            Account Setting
+            </h1>
+            <!-- Profile Setting -->
+            <div class="mt-1 hover:p-3 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all">
+                <h1 class="text-black text-2xl ml-[2.5rem] hover:text-black transition-all">profile</h1>
+            </div>
+            <!-- Wishlist Setting -->
+            <div class="mt-1 hover:p-3 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all">
+                <h1 class="text-black text-2xl ml-[2.5rem]">Wishlist</h1>
+            </div>
+            <!-- Log Out -->
+            <div class="mt-1 hover:p-3 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all flex gap-4">
+                <img src="assets/Assets/iconmonstr-power-on-off-8.svg" alt="" class="ml-[2.5rem] opacity-50">
+                <h1 class="text-2xl text-black opacity-50 hover:text-white">Log out</h1>
+            </div>
+        </div>
+    </div>
+</body> 
+</html>

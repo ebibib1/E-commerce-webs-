@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="output.css">
+</head>
+<style>
+        #page {
+        transition: all 0.5s ease;
+        }
+</style>
+<body class="m-0 p-0 font-poppins transition-all duration-500" id="page">
+    <!-- Background img -->
+    <div class="absolute inset-0">
+        <img src="assets/Assets/background regist.png" alt="background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Side Bar -->
+    <div class="fixed left-0 top-0 bg-white w-[280px] h-screen z-10 drop-shadow-lg">
+        <!-- Logo -->
+        <div class="ml-[3rem]">
+            <a href="homePage.html">
+                <img src="assets/Assets/logo shadow.png" alt="logo" class="relative h-[70px] w-[140px] top-6 hover:scale-110 transition-all">
+            </a>
+        </div>
+        <!-- Title -->
+        <div class="flex flex-col gap-6">
+            <h1 class="ml-[3rem] text-2xl mt-[2rem] opacity-60">
+            Account Setting
+            </h1>
+            <!-- Profile Setting -->
+            <div class="mt-1 hover:p-2 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all">
+                <h1 class="text-black text-2xl ml-[2.5rem] hover:text-black transition-all">profile</h1>
+            </div>
+            <!-- History Setting -->
+            <a href="payment.html" class="mt-1 hover:p-2 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all">
+                <h1 class="text-black text-2xl ml-[2.5rem]">History</h1>
+            </a>
+            <!-- Wishlist Setting -->
+            <div class="mt-1 hover:p-2 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all">
+                <h1 class="text-black text-2xl ml-[2.5rem]">Wishlist</h1>
+            </div>
+            <!-- Log Out -->
+            <a href="Login.html" class="mt-1 hover:p-2 hover:bg-gray-400 hover:w-[200px] hover:rounded-br-full hover:rounded-tr-full transition-all flex gap-4">
+                <img src="assets/Assets/iconmonstr-power-on-off-8.svg" alt="" class="ml-[2.5rem] opacity-50">
+                <h1 class="text-2xl text-black opacity-50 hover:text-white">Log out</h1>
+            </a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="flex flex-col gap-10 mt-[6rem] relative">
+            <!-- Foto & Icon -->
+            <div>
+                <img id="profile-picture" src="assets/Assets/newjeans kim minji.jpg" alt=""
+                    class="z-10 absolute border-8 size-55 rounded-full ml-[500px] hover:opacity-90">
+                <img id="edit-icon" src="assets/Assets/pencil icon.png" alt=""
+                    class="z-20 absolute ml-[670px] size-16 mt-[9rem] hover:size-17 transition-all">
+            </div>
+
+            <!-- BIO SECTION -->
+            <div class="flex flex-col gap-12 ml-[54rem] text-white relative">
+
+                <!-- Change your bio section -->
+                <div class="flex flex-col gap-4 pr-10 max-w-[600px] w-full">
+                    <h1 class="font-bold text-3xl">change your bio</h1>
+
+                    <!-- Name -->
+                    <div class="flex flex-row items-center gap-2 w-full relative">
+                        <p class="font-semibold text-2xl w-[100px] leading-[2.5rem]">name</p>
+                        <p id="name-input"
+                            class="font-semibold text-2xl border-2 px-3 py-[0.35rem] pr-10 rounded-2xl leading-[2.5rem] w-full">
+                            Febriyanto
+                        </p>
+                        <img src="assets/Assets/pencil-edit.png" alt=""
+                            class="w-6 h-6 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer hover:shadow-lg transition-all duration-200">
+                    </div>
+
+                    <!-- Date -->
+                    <div class="flex flex-row items-center gap-2 w-full relative">
+                        <p class="font-semibold text-2xl w-[100px] leading-[2.5rem]">date</p>
+                        <p id="date-input"
+                            class="font-semibold text-2xl border-2 px-3 py-[0.35rem] pr-10 rounded-2xl leading-[2.5rem] w-full">
+                            14-febuary-2009
+                        </p>
+                        <img src="assets/Assets/pencil-edit.png" alt=""
+                            class="w-6 h-6 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer hover:shadow-lg transition-all duration-200">
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="flex flex-row items-center gap-2 w-full relative">
+                        <p class="font-semibold text-2xl w-[100px] leading-[2.5rem]">gender</p>
+                        <p id="gender-input"
+                            class="font-semibold text-2xl border-2 px-3 py-[0.35rem] pr-10 rounded-2xl leading-[2.5rem] w-full">
+                            male
+                        </p>
+                        <img src="assets/Assets/pencil-edit.png" alt=""
+                            class="w-6 h-6 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer hover:shadow-lg transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Contact info section -->
+                <div class="flex flex-col gap-4 pr-10 max-w-[600px] w-full mt-6">
+                    <h1 class="font-bold text-3xl">contact info</h1>
+
+                    <!-- Email -->
+                    <div class="flex flex-row items-center gap-2 w-full relative">
+                        <p class="font-semibold text-2xl w-[100px] leading-[2.5rem]">email</p>
+                        <p id="email-input"
+                            class="font-semibold text-2xl border-2 px-3 py-[0.35rem] pr-10 rounded-2xl leading-[2.5rem] w-full">
+                            febri@gmail.com
+                        </p>
+                        <img src="assets/Assets/pencil-edit.png" alt=""
+                            class="w-6 h-6 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer hover:shadow-lg transition-all duration-200">
+                    </div>
+
+                    <!-- Number -->
+                    <div class="flex flex-row items-center gap-2 w-full relative">
+                        <p class="font-semibold text-2xl w-[100px] leading-[2.5rem]">number</p>
+                        <p id="number-input"
+                            class="font-semibold text-2xl border-2 px-3 py-[0.35rem] pr-10 rounded-2xl leading-[2.5rem] w-full">
+                            +62-811-1514-209
+                        </p>
+                        <img src="assets/Assets/pencil-edit.png" alt=""
+                            class="w-6 h-6 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer hover:shadow-lg transition-all duration-200">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location section -->
+            <div></div>
+    </div>
+
+</div>
+
+</body> 
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman Pembayaran</title>
+    <link rel="stylesheet" href="output.css" />
+</head>
+<body class="min-h-screen bg-gradient-to-b from-gray-700 to-gray-300 text-white font-poppins">
+<header class="bg-stone-400 shadow border-b">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="homePage.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img src="assets/Assets/logo.png" class="h-10" alt="Fstore Logo">
+        </a>
+        <div class="flex items-center space-x-4 text-sm">
+        <button onclick="window.location.href='cart.html'" class="text-xl">🛒</button>
+        <button class="text-xl"></button>
+        <a href="profile-sec.html" class="flex items-center space-x-2">
+            <img src="assets/Assets/profile.png" alt="Profile" class=" object-cover w-10 h-10 rounded-full border-2 border-black/>
+            <span class="font-medium text-sm">Ebibi</span>
+        </a>
+        </div>
+    </div>
+</header>
+    
+<div class="max-w-5xl mx-auto p-6 space-y-10">
+
+    <!-- Judul -->
+    <h1 class="text-3xl font-bold text-center">Detail Pembayaran</h1>
+
+    <!-- Container produk yang baru dibayar -->
+    <div id="payment-container" class="space-y-6">
+    </div>
+
+    <hr class="border-white my-10">
+
+    <!-- Judul history -->
+    <h2 class="text-2xl font-semibold text-center">Riwayat Transaksi</h2>
+
+    <!-- Container riwayat -->
+    <div id="history-container" class="space-y-6">
+    </div>
+
+    <!-- Kembali ke beranda -->
+    <div class="text-center mt-10">
+        <a href="homePage.html" class="px-6 py-3 bg-black text-white rounded-lg shadow hover:bg-gray-800 transition-all">
+                Back To Homepage
+        </a>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const paymentContainer = document.getElementById("payment-container");
+        const historyContainer = document.getElementById("history-container");
+
+        const purchasedItems = JSON.parse(localStorage.getItem("selectedPaymentItems")) || [];
+        const existingHistory = JSON.parse(localStorage.getItem("historyItems")) || [];
+
+        // Tampilkan produk yang baru dibayar
+        if (purchasedItems.length) {
+            purchasedItems.forEach(item => {
+            const itemTotal = (item.price * item.quantity).toFixed(2);
+            const itemHTML = `
+                <div class="flex items-center gap-6 bg-white text-black border border-gray-300 rounded-xl shadow-md p-4">
+                <img src="${item.image}" alt="${item.name}" class="w-[100px] h-[100px] object-contain rounded-lg" />
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold">${item.name}</h2>
+                    <p class="text-sm text-gray-600">ID: ${item.id}</p>
+                    <p class="text-sm"><strong>Size:</strong> ${item.size}</p>
+                    <p class="text-sm"><strong>Qty:</strong> ${item.quantity}</p>
+                    <p class="mt-2 font-semibold text-lg text-green-700">Total: $${itemTotal}</p>
+                </div>
+                </div>
+            `;
+            paymentContainer.insertAdjacentHTML("beforeend", itemHTML);
+            });
+
+            // Simpan ke history
+            const updatedHistory = [...existingHistory, ...purchasedItems];
+            localStorage.setItem("historyItems", JSON.stringify(updatedHistory));
+            localStorage.removeItem("selectedPaymentItems");
+        } else {
+            paymentContainer.innerHTML = `
+            <p class="text-xl text-red-500 text-center">Tidak ada produk yang dibayar.</p>
+            `;
+        }
+
+        // Tampilkan riwayat transaksi
+        if (existingHistory.length) {
+            existingHistory.forEach(item => {
+            const itemTotal = (item.price * item.quantity).toFixed(2);
+            const historyHTML = `
+                <div class="flex items-center gap-6 bg-white text-black border border-gray-300 rounded-xl shadow-md p-4">
+                <img src="${item.image}" alt="${item.name}" class="w-[100px] h-[100px] object-contain rounded-lg" />
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold">${item.name}</h2>
+                    <p class="text-sm text-gray-600">ID: ${item.id}</p>
+                    <p class="text-sm"><strong>Size:</strong> ${item.size}</p>
+                    <p class="text-sm"><strong>Qty:</strong> ${item.quantity}</p>
+                    <p class="mt-2 font-semibold text-lg text-green-700">Total: $${itemTotal}</p>
+                </div>
+                </div>
+            `;
+            historyContainer.insertAdjacentHTML("beforeend", historyHTML);
+            });
+        } else {
+            historyContainer.innerHTML = `
+            <p class="text-lg text-white text-center">Belum ada riwayat transaksi.</p>
+            `;
+        }
+        });
+</script>
+</body>
+</html>
